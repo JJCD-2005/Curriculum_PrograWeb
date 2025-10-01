@@ -1,0 +1,132 @@
+{% extends "base_template.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<style>
+    /* Estilos específicos para este formulario */
+    .cv-form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .form-section {
+        margin-bottom: 30px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background-color: #f9f9f9;
+    }
+    .field-entry {
+        margin-bottom: 20px;
+        padding: 15px;
+        border-left: 5px solid #007bff;
+        background-color: #e9f7ff;
+    }
+    .btn-add {
+        display: inline-block;
+        background-color: #28a745;
+        color: white;
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-left: 10px;
+        font-size: 0.9em;
+    }
+</style>
+
+<div class="cv-form-container">
+    <h2>{{ title }}</h2>
+    <form method="POST" action="{{ url_for('manage_cv') }}">
+        {{ form.hidden_tag() }}
+
+        <section class="form-section">
+            <h3>Datos Personales</h3>
+            <div class="form-group">
+                {{ form.full_name.label }}
+                {{ form.full_name(class_="form-control") }}
+                {% for error in form.full_name.errors %}<span style="color: red;">[{{ error }}]</span>{% endfor %}
+            </div>
+            <div class="form-group">
+                {{ form.title.label }}
+                {{ form.title(class_="form-control") }}
+                {% for error in form.title.errors %}<span style="color: red;">[{{ error }}]</span>{% endfor %}
+            </div>
+            <div class="form-group">
+                {{ form.about_me.label }}
+                {{ form.about_me(class_="form-control", rows=5) }}
+                {% for error in form.about_me.errors %}<span style="color: red;">[{{ error }}]</span>{% endfor %}
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>Experiencia Laboral <a href="{{ url_for('manage_cv', action='add_experience') }}" class="btn-add">+ Añadir</a></h3>
+            {% for entry in form.experience %}
+            <div class="field-entry">
+                <h4>Experiencia #{{ loop.index }}</h4>
+                <div class="form-group">
+                    {{ entry.form.company.label }} {{ entry.form.company(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.position.label }} {{ entry.form.position(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.start_date.label }} {{ entry.form.start_date(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.end_date.label }} {{ entry.form.end_date(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.description.label }} {{ entry.form.description(class_="form-control", rows=3) }}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="form-section">
+            <h3>Formación Académica <a href="{{ url_for('manage_cv', action='add_education') }}" class="btn-add">+ Añadir</a></h3>
+            {% for entry in form.education %}
+            <div class="field-entry">
+                <h4>Educación #{{ loop.index }}</h4>
+                <div class="form-group">
+                    {{ entry.form.institution.label }} {{ entry.form.institution(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.degree.label }} {{ entry.form.degree(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.start_date.label }} {{ entry.form.start_date(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.end_date.label }} {{ entry.form.end_date(class_="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ entry.form.description.label }} {{ entry.form.description(class_="form-control", rows=3) }}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="form-section">
+            <h3>Habilidades <a href="{{ url_for('manage_cv', action='add_skill') }}" class="btn-add">+ Añadir</a></h3>
+            {% for entry in form.skills %}
+            <div class="field-entry" style="display: flex; gap: 10px; align-items: center;">
+                <div class="form-group" style="flex: 2;">
+                    {{ entry.form.name.label }} {{ entry.form.name(class_="form-control") }}
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    {{ entry.form.level.label }} {{ entry.form.level(class_="form-control") }}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <div class="form-group" style="text-align: right;">
+            {{ form.submit(class_="btn-primary") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

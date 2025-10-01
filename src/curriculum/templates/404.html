@@ -1,0 +1,16 @@
+{% extends "base_template.html" %}
+
+{% block title %}Página No Encontrada (404){% endblock %}
+
+{% block content %}
+<div class="card text-center">
+    <div class="card-body">
+        <h1 style="color: red; font-size: 4rem;">404</h1>
+        <h2>¡Página No Encontrada!</h2>
+        <p>Lo sentimos, la URL solicitada no se encontró en este servidor.</p>
+        <div style="margin-top: 20px;">
+            <a href="{{ url_for('index') }}" class="btn-primary">Volver a la Página Principal</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

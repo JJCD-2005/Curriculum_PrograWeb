@@ -1,0 +1,47 @@
+{% extends "base_template.html" %}
+
+{% block title %}Inicio - CVs Públicos{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-center">Catálogo de Hojas de Vida</h1>
+        <p class="lead text-center">Explora las hojas de vida disponibles en nuestra plataforma.</p>
+    </div>
+</div>
+
+<div class="row">
+    {% if cvs %}
+        {% for cv in cvs %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ cv.full_name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ cv.title }}</h6>
+                        
+                        <p class="card-text flex-grow-1">
+                            {{ cv.about_me[:150] }}{% if cv.about_me|length > 150 %}...{% endif %}
+                        </p>
+                        
+                        <ul class="list-unstyled mt-2">
+                            <li><small class="text-secondary">**Experiencia:** {{ cv.experience|length }} entradas</small></li>
+                            <li><small class="text-secondary">**Educación:** {{ cv.education|length }} entradas</small></li>
+                            <li><small class="text-secondary">**Habilidades:** {{ cv.skills|length }}</small></li>
+                        </ul>
+                        
+                        <div class="mt-3">
+                            <a href="{{ url_for('cv_view', cv_id=cv.id) }}" class="btn btn-primary btn-sm w-100">Ver CV Completo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center" role="alert">
+                Aún no hay hojas de vida públicas. ¡Sé el primero en crear una!
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
